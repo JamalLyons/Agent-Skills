@@ -2,7 +2,7 @@
   "_comment": "Illustrative model roster and advisory routing estimates; not a required provider set, availability, or measured cost. Use --config for any host-supported roster. usage_overrides: weekly percent LEFT; remove/update stale values. Overrides preserve known session limits. Validate models/options against host capabilities. Read by scripts/route.py.",
   "tiers": {
     "easy": [
-      { "model": "gemini-3.8-flash", "provider": "antigravity", "options": { "thinking_level": "high" } },
+      { "model": "gemini-4-hydrogen", "provider": "antigravity", "options": { "thought_level": "high" } },
       { "model": "composer-2.5",     "provider": "cursor",      "options": {} },
       { "model": "gpt-6-luna",       "provider": "codex",       "options": { "reasoningEffort": "high" } }
     ],

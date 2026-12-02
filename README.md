@@ -1,6 +1,6 @@
 # Agent skills
 
-A shared collection of [Agent Skills](https://agentskills.io) for Claude Code, Codex, Cursor, and Gemini CLI. Keep the skills here, edit them once, and use them across agents.
+A shared collection of [Agent Skills](https://agentskills.io) for Claude Code, Codex, Cursor, Gemini CLI, and Antigravity. Keep the skills here, edit them once, and use them across agents.
 
 The instructions are provider-neutral and can be used by any agent that supports the Agent Skills format. Use the tools and models available in the current host; optional UI metadata under `agents/` and conditional host examples are not runtime requirements. Delegation is optional where the host lacks it. Repository and user instructions take precedence over a saved profile or sample model roster.
 
@@ -12,7 +12,7 @@ cd Agent-Skills
 ./install.sh
 ```
 
-The installer links each skill into `~/.claude/skills` and `~/.agents/skills`. Start a new agent session to load them.
+The installer links each skill into `~/.claude/skills`, `~/.agents/skills`, and `~/.gemini/config/skills` (Antigravity's global skills directory). Start a new agent session to load them.
 
 Keep the clone in place: installed skills point to it. After pulling new skills or moving the clone, run `./install.sh` again. Existing directories are preserved.
 
