@@ -17,7 +17,7 @@ You give it an issue link, several issues, a label, a milestone, or an epic made
 
 | Tier | Models | Effort |
 |------|--------|--------|
-| easy | Gemini 3.8 Flash, Composer 2.5, GPT-6 Luna | high |
+| easy | Gemini 4 Hydrogen, Composer 2.5, GPT-6 Luna | high |
 | hard | **Claude Opus 5.5** (preferred), Grok 4.7, GPT-6.1 Sol | medium |
 
 The bundled [`config.json`](config.json) is illustrative; it neither establishes availability nor restricts the skill to those providers. Use `--config /absolute/local-roster.json` for any host-supported provider/model IDs. Optional [local profiles](references/profiles.md) save routing, concurrency, review-budget, and publication preferences outside shared defaults. Explicit user instructions override defaults; profiles never grant permission.
@@ -42,7 +42,7 @@ Dispatch follows the current host's actual tool schemas. T3 Code has a condition
 
 ## Install
 
-This skill lives in a multi-skill repository. Install it with the repository's `install.sh` (see the [root README](../../README.md)), which symlinks it into the shared Agent Skills directory (`~/.agents/skills`) and Claude's directory (`~/.claude/skills`) by default. Codex and Cursor discover it through the shared directory; Claude Code discovers it through its directory.
+This skill lives in a multi-skill repository. Install it with the repository's `install.sh` (see the [root README](../../README.md)), which symlinks it into the shared Agent Skills directory (`~/.agents/skills`), Claude's directory (`~/.claude/skills`), and Antigravity's global directory (`~/.gemini/config/skills`) by default. Codex and Cursor discover it through the shared directory; Claude Code and Antigravity discover it through their own directories.
 
 Then paste an issue link and say something like *"spin up a workforce on this"*.
 

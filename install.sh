@@ -10,6 +10,7 @@
 #   ~/.claude/skills   Claude Code (override with CLAUDE_SKILLS_DIR)
 #   ~/.agents/skills   shared Agent Skills folder read by skill-capable agents
 #                      (override with AGENT_SKILLS_DIR)
+#   ~/.gemini/config/skills  Antigravity global skills (override with GEMINI_SKILLS_DIR)
 #
 # Each skill is exposed through a symlink. Re-running preserves correct links,
 # refreshes links owned by this repository, and prunes its broken links. Foreign
@@ -45,12 +46,13 @@ while [ $# -gt 0 ]; do
               targets+=("$2"); shift 2 ;;
     --dry-run) dry_run=1; shift ;;
     --replace-links) replace_links=1; shift ;;
-    -h|--help) sed -n '2,16p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,17p' "$0"; exit 0 ;;
     *) echo "unknown argument: $1" >&2; exit 2 ;;
   esac
 done
 if [ ${#targets[@]} -eq 0 ]; then
-  targets=("${CLAUDE_SKILLS_DIR:-$HOME/.claude/skills}" "${AGENT_SKILLS_DIR:-$HOME/.agents/skills}")
+  targets=("${CLAUDE_SKILLS_DIR:-$HOME/.claude/skills}" "${AGENT_SKILLS_DIR:-$HOME/.agents/skills}"
+           "${GEMINI_SKILLS_DIR:-$HOME/.gemini/config/skills}")
 fi
 
 status=0

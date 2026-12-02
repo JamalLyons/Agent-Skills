@@ -12,7 +12,7 @@ Turn one observed session into a small, verified improvement to a skill and a re
 
 - The session: the current conversation, or a transcript/handoff file path the user names. Read all of it before judging.
 - The skill name(s) used. If unstated, infer from the transcript and confirm only when several are plausible.
-- Locate the skill **source**. Installed copies are often symlinks (for example `~/.claude/skills/<name>` or `~/.agents/skills/<name>`); resolve them (`readlink -f`, `realpath`) to the source repository and edit there. Never edit an installed copy or a cache. If no writable source exists, report the proposed diff instead.
+- Locate the skill **source**. Installed copies are often symlinks (for example `~/.claude/skills/<name>`, `~/.agents/skills/<name>`, or `~/.gemini/config/skills/<name>`); resolve them (`readlink -f`, `realpath`) to the source repository and edit there. Never edit an installed copy or a cache. If no writable source exists, report the proposed diff instead.
 - Read the source repository's contribution and evaluation docs and its checks before editing.
 
 ## Evidence first
