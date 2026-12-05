@@ -1,6 +1,6 @@
 ---
 name: caffeine-time
-description: Keep a Mac awake for a coding session for a set duration, defaulting to 2 hours 56 minutes, without stacking duplicate timers; also extend, check, or stop that timer. Use when the user asks to start a coding session, keep the computer awake, stop it sleeping, or stop or extend caffeine. macOS-first; other platforms use their native inhibitor if known.
+description: "Keep a Mac awake for a coding session without stacking timers; also extend, check, or stop that timer. Use when asked to start a coding session, stay awake, or stop or extend caffeine. macOS-first; default is 2 hours 56 minutes."
 ---
 
 # Caffeine Time

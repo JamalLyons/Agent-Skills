@@ -1,6 +1,6 @@
 ---
 name: perf-investigation
-description: Diagnose performance problems by measurement, then make bounded, verified optimizations when requested. Use when something is slow, uses too much memory or CPU, a query/page/build/test suite is slow, a perf regression appeared, or the user wants to optimize with measurements. A diagnosis-only request does not authorize edits, production load tests, or publication. Do not use for functional bugs (bug-investigation) or speculative refactors without a measured problem.
+description: "Diagnose a performance problem by measurement, then optimize only when asked. Use when something is slow, heavy on CPU or memory, or a query, page, build, or test regressed. Do not use for functional bugs (bug-investigation) or unmeasured refactors."
 ---
 
 # Performance investigation
@@ -10,7 +10,7 @@ Replace intuition with measurement before changing code. Use the host's actual t
 ## Define the problem
 
 - State the metric (latency, throughput, CPU, peak/retained memory, bundle bytes, query time, test/build duration), the workload, the environment, and the target or budget. If no target exists, say so and use "measurably better than baseline without regressions".
-- Resolve scope: diagnose, or diagnose and fix. Preserve dirty/index/untracked work and record the revision measured. Inspect scripts before running them.
+- Resolve scope: diagnose, or diagnose and fix. A diagnosis-only request does not authorize edits or publication. Preserve dirty/index/untracked work and record the revision measured. Inspect scripts before running them.
 - Measure locally or in an isolated environment with synthetic or representative data. A perf request does not authorize production load tests, traffic replay against live services, credential changes, deployment, or publishing.
 
 ## Establish a baseline

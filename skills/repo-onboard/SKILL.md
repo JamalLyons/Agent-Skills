@@ -1,6 +1,6 @@
 ---
 name: repo-onboard
-description: Create or refresh a repository's agent instruction file (AGENTS.md, CLAUDE.md, or the host's equivalent) from commands and paths verified in the repo, so later agent sessions start with correct install, build, test, lint, and layout facts. Use when the user asks to onboard a repo for agents, write or update AGENTS.md/CLAUDE.md, init agent instructions, or when agents keep getting build/test commands wrong. Refreshes existing files in place and preserves human-written notes. Do not use for domain glossary/ADRs (domain-modeling) or architecture review (improve-codebase-architecture).
+description: "Create or refresh AGENTS.md, CLAUDE.md, or the host equivalent from verified install, build, test, and lint commands. Use to onboard a repo or when agents get those commands wrong. Do not use for glossary or ADRs (domain-modeling) or architecture review (improve-codebase-architecture)."
 ---
 
 # Repo onboard

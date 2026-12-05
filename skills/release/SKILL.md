@@ -1,6 +1,6 @@
 ---
 name: release
-description: Prepare a software release from evidence. Detect the project's release mechanism, classify changes since the last release, propose a semver bump with reasons, draft changelog or release notes in the existing format, bump every version source consistently, and verify. Use when asked to cut or prepare a release, bump the version, write a changelog or release notes, or prepare vX.Y.Z, including pre-releases and monorepo packages. Tagging, pushing tags, publishing, creating forge releases, and deploying each need explicit authorization; by default stop at a verified local release commit, branch, or PR. Do not use for deploying (no release prep) or fixing a PR's CI (pr-follow-through).
+description: "Prepare a release from evidence: mechanism, semver, changelog, and version bumps, stopping before tag, publish, or deploy unless asked. Use to cut a release, bump a version, or write notes, including pre-releases. Do not fix PR CI (pr-follow-through)."
 ---
 
 # Release

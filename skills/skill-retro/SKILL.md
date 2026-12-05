@@ -1,7 +1,7 @@
 ---
 name: skill-retro
 license: MIT
-description: Run a retrospective on one real agent session that used a skill. Compare what the agent actually did against that skill's SKILL.md, find where the instructions caused or failed to prevent a problem, and propose a minimal skill diff plus a portable eval case that would have caught it. Use when the user says a skill didn't work well, the agent ignored or misread a skill, asks to improve a skill from this session, or asks for a retro on this run, transcript, or handoff. Do not use to measure a skill across many cases or compare with/without-skill runs (skill-eval), for general code or PR review (code-review), or to debug the user's product code (bug-investigation).
+description: "Retrospective on one session against SKILL.md: a minimal diff plus an eval that would have caught the miss. Use when a skill failed, was ignored, or to improve a skill from this run. Do not benchmark many cases (skill-eval), review a diff (code-review), or debug (bug-investigation)."
 ---
 
 # Skill retro

@@ -1,10 +1,10 @@
 ---
 name: grill-me
 license: MIT
-description: Stress-test a plan, decision, or design through dependency-ordered questions with recommended answers. Use when the user asks to be grilled, wants assumptions challenged, or wants a plan pressure-tested before implementation. Do not use once decisions are settled and need writing up (to-spec), or for domain terminology (domain-modeling).
+description: "Stress-test a plan, decision, or design with ordered questions and a recommended answer for each. Use when asked to be grilled or to pressure-test a plan before building. Do not use once decisions are settled (to-spec) or for domain terms (domain-modeling)."
 ---
 
-Stress-test consequential decisions until the material uncertainties are resolved. Map them as a **design tree**: each decision may unlock decisions that depend on it. Skip routine implementation choices and answers already established.
+Stress-test consequential decisions until the material uncertainties are resolved. Ask dependency-ordered questions. Map them as a **design tree**: each decision may unlock decisions that depend on it. Skip routine implementation choices and answers already established.
 
 Work the tree in **rounds**. The **frontier** contains decisions whose prerequisites are already settled: questions you can ask without guessing at answers you haven't heard yet. In a normal round, ask at most three high-impact, independent questions from that frontier, with a recommended answer for each. Leave lower-impact questions for later; do not dump the whole tree into a questionnaire. Then wait for the user's answers before dependent questions.
 

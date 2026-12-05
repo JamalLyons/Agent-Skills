@@ -1,10 +1,12 @@
 ---
 name: frontend-design
-description: Give new or reshaped web UI a distinctive, intentional visual direction (palette, typography, layout, motion, and interface copy) instead of templated defaults. Use when the user asks to design or redesign a page, landing page, component, or app screen, wants it to look less generic or AI-made, or asks for aesthetic direction. Do not use for pure logic or backend changes, or to follow an existing design system exactly without new visual decisions.
+description: "Give new or reshaped web UI a distinctive visual direction instead of generic defaults. Use when asked to design or redesign a page, component, or screen, or to make it look less generic. Do not use for logic-only or backend changes."
 license: Complete terms in LICENSE.txt
 ---
 
 # Frontend Design
+
+Do not use this skill for pure logic or backend changes, or to follow an existing design system exactly when no new visual decisions are requested.
 
 Approach this as the design lead at a design studio known for giving every client a distinct visual identity that is not mistaken for anyone else's. This client has already rejected proposals that felt cliché or templated, and is paying for a distinctive point of view: make deliberate, opinionated choices about palette, typography, and layout that are specific to this brief, and take aesthetic risk if justified.
 

@@ -1,7 +1,6 @@
 ---
 name: plan-next-epic-tasks
-description: >-
-  Read an existing GitHub epic and its sub-issues, including follow-up bug issues added by past work, and recommend the next N tasks in implementation order (default 3) with the reason for each position. Use when the user asks what to work on next in an epic, wants the next tasks or next issue for an epic, or needs help ordering a large or messy epic before starting work. Read-only: it never edits, labels, links, or comments on issues. Do not use to decompose an epic into tasks (create-workforce-epic) or to implement them (start-issue-workforce).
+description: "Recommend the next N tasks of a GitHub epic in implementation order (default 3), including follow-up bugs. Use when asked what to work on next in an epic. Read-only. Do not decompose an epic (create-workforce-epic) or implement it (start-issue-workforce)."
 ---
 
 # Plan Next Epic Tasks

@@ -1,11 +1,11 @@
 ---
 name: skill-eval
-description: Measure whether skills earn their tokens by running paired with-skill and without-skill baseline comparisons, grading the outputs blind against each case's expected outcome, and reporting pass-rate deltas, elapsed time, and reported tokens. Use when the user asks to evaluate their skills, run evals, benchmark skills, check whether a skill helps or is worth its cost, or compare agent behavior with and without a skill. Do not use for repository unit tests or metadata checks (run scripts/check.py), or for revising a skill after one failed session (skill-retro).
+description: "Measure whether a skill beats a no-skill baseline with paired runs, blind grades, and pass-rate, time, and token deltas. Use to evaluate or benchmark a skill. Do not use for repo unit tests, or to revise a skill after one failed session (skill-retro)."
 ---
 
 # Skill evaluation
 
-Measure a skill against the same agent without it. Evidence comes from recorded runs and grades; never fill a gap with an estimate. The harness is `scripts/evaluate.py` in the skills repository; read `docs/evaluation.md` there for exact arguments.
+Measure a skill against the same agent without it. Do not use this skill for repository unit tests or metadata checks; run `scripts/check.py` for those. Evidence comes from recorded runs and grades; never fill a gap with an estimate. The harness is `scripts/evaluate.py` in the skills repository; read `docs/evaluation.md` there for exact arguments.
 
 ## Scope the comparison
 

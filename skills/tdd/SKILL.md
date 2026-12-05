@@ -1,10 +1,12 @@
 ---
 name: tdd
 license: MIT
-description: Test-driven development through vertical red-green-refactor slices at public seams. Use when the user wants to build a feature or fix a bug test-first, mentions TDD or red-green-refactor, or asks for tests that drive the implementation. Do not use merely to add coverage to finished code, or to diagnose an unknown failure (bug-investigation).
+description: "Build or fix behavior test-first in vertical red-green-refactor slices at public seams. Use when the user mentions TDD or wants tests driving implementation. Do not use merely to add coverage to finished code, or for unknown bugs (bug-investigation)."
 ---
 
 # Test-Driven Development
+
+Do not use this skill merely to add coverage to finished code.
 
 TDD is the red → green loop. This skill is the reference that makes that loop produce tests worth keeping: what a good test is, where tests go, the anti-patterns, and the rules of the loop. Every section applies on every cycle: consult them before and during the loop, not after.
 
