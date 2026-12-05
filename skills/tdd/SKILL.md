@@ -1,7 +1,7 @@
 ---
 name: tdd
 license: MIT
-description: "Build or fix behavior test-first in vertical red-green-refactor slices at public seams. Use when the user mentions TDD or wants tests that drive the implementation. Do not diagnose an unknown failure (bug-investigation)."
+description: "Build or fix behavior test-first in vertical red-green-refactor slices at public seams. Use when the user mentions TDD or wants tests driving implementation. Do not use merely to add coverage to finished code, or for unknown bugs (bug-investigation)."
 ---
 
 # Test-Driven Development

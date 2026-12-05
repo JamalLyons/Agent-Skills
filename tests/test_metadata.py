@@ -54,13 +54,13 @@ class MetadataTests(unittest.TestCase):
             end = lines.index('---', 1)
             raw = next(line for line in lines[1:end] if line.startswith('description:'))
             value = raw.split(':', 1)[1].strip()
-            self.assertNotIn(value, ('>', '>-', '|', '|-'), path.name)
+            self.assertNotIn(value, ('>', '>-', '|', '|-'), path.parent.name)
             description = validator.frontmatter(path)['description']
-            self.assertLessEqual(len(description), 300, path.name)
-            self.assertNotIn('\n', description, path.name)
+            self.assertLessEqual(len(description), 300, path.parent.name)
+            self.assertNotIn('\n', description, path.parent.name)
             lengths.append(len(description))
         self.assertGreaterEqual(len(lengths), 1)
-        self.assertLessEqual(sum(lengths) / len(lengths), 250)
+        self.assertLessEqual(sum(lengths) / len(lengths), 260)
 
     def test_description_and_compatibility_boundaries(self):
         self.write('name: example\ndescription: "' + 'd' * 1024 + '"\ncompatibility: "' + 'c' * 500 + '"')

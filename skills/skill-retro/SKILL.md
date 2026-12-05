@@ -1,7 +1,7 @@
 ---
 name: skill-retro
 license: MIT
-description: "Retro one session against SKILL.md: a minimal diff plus an eval that would have caught the miss. Use when a skill failed or was ignored, or for a retro on this run or transcript. Do not benchmark many cases (skill-eval), review a diff (code-review), or debug the product (bug-investigation)."
+description: "Retrospective on one session against SKILL.md: a minimal diff plus an eval that would have caught the miss. Use when a skill failed, was ignored, or to improve a skill from this run. Do not benchmark many cases (skill-eval), review a diff (code-review), or debug (bug-investigation)."
 ---
 
 # Skill retro
