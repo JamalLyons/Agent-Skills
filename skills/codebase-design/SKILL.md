@@ -1,10 +1,12 @@
 ---
 name: codebase-design
 license: MIT
-description: "Shared vocabulary and method for designing deep modules: interface, depth, seam, adapter, leverage, locality. Use when the user wants to design or improve a specific module's interface, decide where a seam goes, compare interface alternatives, or make code more testable or AI-navigable, or when another skill needs this vocabulary. Do not use for a repository-wide architecture scan (improve-codebase-architecture)."
+description: "Design one module's interface using deep-module terms: interface, depth, seam, adapter, leverage, and locality. Use when choosing a seam, comparing interfaces, or making code more testable. Do not use for a repo-wide scan (improve-codebase-architecture)."
 ---
 
 # Codebase Design
+
+Other skills load this one when they need the shared vocabulary below.
 
 Consider **deep modules**: useful behaviour behind a manageable interface, placed at a clean seam, testable through that interface. The aim is leverage for callers, locality for maintainers, and testability. Deepening is one design option, not a reason to merge modules that already protect useful invariants, ownership, or isolation.
 

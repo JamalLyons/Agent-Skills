@@ -1,7 +1,7 @@
 ---
 name: code-review
 license: MIT
-description: Review a branch, pull request, or work-in-progress diff for correctness, regressions, documented standards, and spec fidelity. Use when asked to review changes or review since a commit, branch, tag, or merge-base. Report actionable findings with evidence and severity; remain read-only unless fixes or posting are requested.
+description: "Review a branch, pull request, or diff for correctness, regressions, standards, and spec fidelity. Use when asked to review changes since a commit, branch, tag, or merge-base. Read-only unless fixes or posting are requested."
 ---
 
 Review changed behavior through three independent lenses:

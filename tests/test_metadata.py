@@ -46,6 +46,22 @@ class MetadataTests(unittest.TestCase):
             with self.subTest(yaml=text):
                 self.assert_invalid(text, pattern)
 
+    def test_repository_descriptions_stay_short_and_single_line(self):
+        """Hosts that read only the description line must see the whole trigger text."""
+        lengths = []
+        for path in sorted((ROOT / 'skills').glob('*/SKILL.md')):
+            lines = path.read_text(encoding='utf-8').splitlines()
+            end = lines.index('---', 1)
+            raw = next(line for line in lines[1:end] if line.startswith('description:'))
+            value = raw.split(':', 1)[1].strip()
+            self.assertNotIn(value, ('>', '>-', '|', '|-'), path.name)
+            description = validator.frontmatter(path)['description']
+            self.assertLessEqual(len(description), 300, path.name)
+            self.assertNotIn('\n', description, path.name)
+            lengths.append(len(description))
+        self.assertGreaterEqual(len(lengths), 1)
+        self.assertLessEqual(sum(lengths) / len(lengths), 250)
+
     def test_description_and_compatibility_boundaries(self):
         self.write('name: example\ndescription: "' + 'd' * 1024 + '"\ncompatibility: "' + 'c' * 500 + '"')
         validator.validate_skill(self.skill)

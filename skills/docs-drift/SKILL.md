@@ -1,11 +1,6 @@
 ---
 name: docs-drift
-description: >
-  Sweep repository documentation against code, tests, workspace layout, CI,
-  and issue/PR state, then update stale docs in place. Use when the user asks
-  for a docs-drift sweep, notices documentation drift, or asks to refresh
-  README, ROADMAP, CONTRIBUTING, AGENTS.md, API/module doc comments, CLI help,
-  website claims, or issue references that no longer match the project.
+description: "Sweep repository docs against code, tests, layout, CI, and issue or PR state, then update stale docs in place. Use for a docs-drift sweep or to refresh README, ROADMAP, CONTRIBUTING, AGENTS.md, API docs, CLI help, or claims that no longer match."
 ---
 
 # Docs drift

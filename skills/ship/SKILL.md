@@ -1,12 +1,12 @@
 ---
 name: ship
 license: MIT
-description: Route a feature through the delivery pipeline (research, grill-me, to-spec, create-workforce-epic, plan-next-epic-tasks, start-issue-workforce, code-review, pr-follow-through) by reading the request and repository state, loading the one sibling skill that fits the current stage, and keeping a small shared pipeline-state cache. Use when the user says ship this, take this from idea to PR, what's next for this feature, run the pipeline, or is unsure which skill to use. Stops at every approval gate a sibling defines; never merges or deploys. Do not use when the user names a specific skill — use that skill directly.
+description: "Route a feature to the one pipeline skill for its stage, from the request and repo state. Use for ship this, idea to PR, what's next, or when unsure which skill to use. Stops at approval gates and never merges or deploys. If the user names a skill, use that skill."
 ---
 
 # Ship
 
-Thin router. Work out where the feature is in its lifecycle, load the one sibling skill that owns that stage, say why in one line, and let that skill do the work under its own rules. Never re-implement a sibling, widen its permissions, or skip its gates.
+Thin router. Work out where the feature is in its lifecycle, load the one sibling skill that owns that stage, say why in one line, and let that skill do the work under its own rules. Also use this skill when the user says to run the pipeline. Never re-implement a sibling, widen its permissions, or skip its gates.
 
 ## Boundaries
 

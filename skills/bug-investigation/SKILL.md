@@ -1,6 +1,6 @@
 ---
 name: bug-investigation
-description: Diagnose an existing failure through reproduction, competing hypotheses, and discriminating evidence; make a bounded fix and regression check when requested. Use for debugging errors, failing tests, crashes, wrong output, flaky or intermittent failures, or regressions. A diagnosis-only request does not authorize edits or publication. Do not use for building new features test-first (tdd) or reviewing a diff (code-review).
+description: "Diagnose an existing failure by reproduction and competing hypotheses, then fix only when asked. Use for errors, failing tests, crashes, wrong output, flakes, or regressions. Do not use for test-first features (tdd) or reviewing a diff (code-review)."
 ---
 
 # Bug investigation
@@ -10,7 +10,7 @@ Turn a symptom into an evidenced explanation before changing behavior. Use the h
 ## Establish the failure
 
 - Separate the reported symptom, expected contract, and observations already verified. Read relevant code, tests, recent changes, and environment details before asking for facts you can obtain yourself.
-- Resolve the requested scope: diagnose, reproduce, or fix. Preserve dirty/index/untracked work and record the revision or artifact under investigation. Use an isolated fixture when reproducing would conflict with user work.
+- Resolve the requested scope: diagnose, reproduce, or fix. A diagnosis-only request does not authorize edits or publication. Preserve dirty/index/untracked work and record the revision or artifact under investigation. Use an isolated fixture when reproducing would conflict with user work.
 - Inspect commands and scripts before running them. Prefer a local, minimal reproduction using synthetic inputs; a debugging request does not authorize production writes, credential changes, deployment, or publishing.
 - Record the exact trigger, expected and observed outcomes, command/steps, environment, and frequency when relevant. Check whether the failure exists at the proposed baseline under equivalent conditions. A missing tool, service, or platform is an unavailable check, not reproduction or evidence of a code regression.
 
