@@ -1,6 +1,6 @@
 ---
 name: skill-eval
-description: "Measure whether a skill beats a no-skill baseline with paired runs, blind grades, and pass-rate, time, and token deltas. Use to evaluate or benchmark a skill. Do not use for repo unit tests, or to revise a skill after one failed session (skill-retro)."
+description: "Measure whether a skill beats a no-skill baseline with paired runs, blind grades, and pass-rate, time, and token deltas. Use to evaluate or benchmark a skill. Not for repo unit tests, or to revise a skill after one failed session (skill-retro)."
 ---
 
 # Skill evaluation

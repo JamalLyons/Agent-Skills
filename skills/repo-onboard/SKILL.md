@@ -1,6 +1,6 @@
 ---
 name: repo-onboard
-description: "Create or refresh AGENTS.md, CLAUDE.md, or the host equivalent from verified install, build, test, and lint commands. Use to onboard a repo or when agents get those commands wrong. Do not use for glossary or ADRs (domain-modeling) or architecture review (improve-codebase-architecture)."
+description: "Create or refresh AGENTS.md, CLAUDE.md, or the host equivalent from verified install, build, test, and lint commands. Use to onboard a repo or when agents get those commands wrong. Not for glossary or ADRs (domain-modeling) or architecture review (improve-codebase-architecture)."
 ---
 
 # Repo onboard

@@ -1,7 +1,7 @@
 ---
 name: ship
 license: MIT
-description: "Route a feature to the one pipeline skill for its stage, from the request and repo state. Use for ship this, idea to PR, what's next, or when unsure which skill to use. Stops at approval gates and never merges or deploys. If the user names a skill, use that skill."
+description: "Route a feature to the one pipeline skill for its stage, from the request and repo state. Use for ship this, idea to PR, what's next, or when unsure which skill to use. Stops at approval gates and never merges or deploys. If the user names a skill, use it."
 ---
 
 # Ship
