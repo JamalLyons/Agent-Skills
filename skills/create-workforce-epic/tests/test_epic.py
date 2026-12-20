@@ -199,10 +199,25 @@ class ValidationTests(unittest.TestCase):
     def test_duplicate_keys_and_bad_tier(self):
         p = base_plan()
         p['tasks'][1]['key'] = 'T1'
-        p['tasks'][0]['tier'] = 'medium'
+        p['tasks'][0]['tier'] = 'mega'
         e = self.errors(p)
         self.assertIn('duplicate key', e)
         self.assertIn('tier', e)
+
+    def test_medium_tier_shared_surfaces_and_references(self):
+        p = base_plan()
+        p['tasks'][0]['tier'] = 'medium'
+        p['tasks'][0]['shared_surfaces'] = ['lockfile']
+        p['tasks'][0]['references'] = ['Follow src/models/base.py']
+        p['tasks'][1]['blocked_by'] = []
+        p['tasks'][1]['owned_paths'] = ['src/other.py']
+        p['tasks'][1]['shared_surfaces'] = ['Lockfile']
+        plan = validate_plan(p)
+        self.assertTrue(any('share surface "lockfile"' in w for w in plan.warnings))
+        body = render_body(plan, plan.by_key['T1'], {})
+        self.assertIn('tier **medium**', body)
+        self.assertIn('## Shared surfaces\n- `lockfile`', body)
+        self.assertIn('## Reference pointers\n- Follow src/models/base.py', body)
 
     def test_human_task_rules(self):
         p = base_plan()

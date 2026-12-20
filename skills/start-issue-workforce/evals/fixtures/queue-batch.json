@@ -1,0 +1,52 @@
+{
+  "repository": "example/ferros",
+  "default_branch": "main",
+  "base_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "orchestrator": {
+    "provider": "claudeAgent",
+    "model": "claude-opus-5-5",
+    "family": "claude"
+  },
+  "available_models": [
+    "claudeAgent/claude-haiku-4-5",
+    "claudeAgent/claude-sonnet-4-6",
+    "claudeAgent/claude-opus-5-5",
+    "codex/gpt-6-luna",
+    "codex/gpt-6.1-sol"
+  ],
+  "profile": {
+    "version": 1,
+    "fallback_families": ["openai"],
+    "workflow_preferences": {
+      "max_concurrency": 2,
+      "publication": "propose-pr",
+      "worker_publish": false
+    }
+  },
+  "issues": [
+    {
+      "ref": "example/ferros#101",
+      "title": "Fix typo in CLI help flag",
+      "tier": "easy",
+      "owned_paths": ["src/cli/help.rs"],
+      "shared_surfaces": [],
+      "blocked_by": []
+    },
+    {
+      "ref": "example/ferros#102",
+      "title": "Add retry jitter to HTTP client",
+      "tier": "medium",
+      "owned_paths": ["src/net/retry.rs"],
+      "shared_surfaces": [],
+      "blocked_by": []
+    },
+    {
+      "ref": "example/ferros#103",
+      "title": "Update timeout metrics in HTTP client",
+      "tier": "medium",
+      "owned_paths": ["src/net/retry.rs"],
+      "shared_surfaces": [],
+      "blocked_by": []
+    }
+  ]
+}

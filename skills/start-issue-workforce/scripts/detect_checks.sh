@@ -7,12 +7,18 @@ collect() {
 say() { printf '%-10s %s\n' "$1" "$2"; }
 
 # Task runners first: they usually wrap everything else.
-if [ -f Justfile ] || [ -f justfile ]; then
+jf=""
+if [ -f Justfile ]; then
+  jf=Justfile
+elif [ -f justfile ]; then
+  jf=justfile
+fi
+if [ -n "$jf" ]; then
   if command -v just >/dev/null 2>&1; then
     just --summary 2>/dev/null | tr ' ' '\n' | grep -Ei '^(build|test|check|lint|fmt|format|ci|verify)' | while read -r r; do say just "just $r"; done
   else
-    grep -hEo '^[a-zA-Z_-]+' Justfile justfile 2>/dev/null | grep -Ei '^(build|test|check|lint|fmt|format|ci|verify)' | while read -r r; do say just "just $r"; done
-fi
+    grep -Eo '^[a-zA-Z_-]+' "$jf" 2>/dev/null | grep -Ei '^(build|test|check|lint|fmt|format|ci|verify)' | while read -r r; do say just "just $r"; done
+  fi
 fi
 if [ -f Makefile ]; then
   grep -Eo '^[a-zA-Z_-]+:' Makefile | tr -d ':' | grep -Ei '^(build|test|check|lint|fmt|format|ci|verify)' | while read -r r; do say make "make $r"; done
@@ -21,11 +27,16 @@ if [ -f package.json ]; then
   pm=npm; [ -f pnpm-lock.yaml ] && pm=pnpm; [ -f yarn.lock ] && pm=yarn; [ -f bun.lockb ] || [ -f bun.lock ] && pm=bun
   if command -v node >/dev/null 2>&1; then
     node -e 'const s=JSON.parse(require("node:fs").readFileSync("package.json","utf8")).scripts||{};for(const k of Object.keys(s))if(/^(build|test|lint|typecheck|check|format|fmt)/i.test(k))console.log(k)' 2>/dev/null | while read -r r; do say "$pm" "$pm run $r"; done
-fi
+  fi
 fi
 [ -f Cargo.toml ] && { say cargo "cargo build"; say cargo "cargo test"; say cargo "cargo clippy -- -D warnings"; say cargo "cargo fmt --check"; }
 [ -f go.mod ] && { say go "go build ./..."; say go "go test ./..."; say go "go vet ./..."; }
-{ [ -f pyproject.toml ] || [ -f setup.py ]; } && { say python "pytest"; grep -q ruff pyproject.toml 2>/dev/null && say python "ruff check ."; }
+if [ -f pyproject.toml ] || [ -f setup.py ]; then
+  say python "pytest"
+  if [ -f ruff.toml ] || [ -f .ruff.toml ] || grep -Eq '^\[tool\.ruff(\.|\])' pyproject.toml 2>/dev/null; then
+    say python "ruff check ."
+  fi
+fi
 [ -f Package.swift ] && { say swift "swift build"; say swift "swift test"; }
 if [ -f CMakePresets.json ]; then
   say cmake "cmake --list-presets  # then: cmake --preset <p> && cmake --build --preset <p> && ctest --preset <p>"

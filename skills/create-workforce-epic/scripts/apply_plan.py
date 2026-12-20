@@ -30,7 +30,8 @@ from epiclib import (EPIC_MARKER_RE, MARKER_RE, EXTERNAL_RE, Gh, GhError, Plan, 
 LABEL_COLOR = '5319e7'
 LABEL_DESC = 'Task issue created by create-workforce-epic'
 MANAGED_SECTIONS = {'Preamble', 'Summary', 'Background', 'Scope', 'Out of scope',
-                    'Owned paths', 'Acceptance criteria', 'Verification',
+                    'Owned paths', 'Shared surfaces', 'Reference pointers',
+                    'Acceptance criteria', 'Verification',
                     'Epic criteria covered', 'Dependencies', 'Notes', 'Tasks'}
 
 

@@ -56,7 +56,7 @@ Build the order by simulating merges: pick a task, treat it as done, recompute w
 4. **Fits the user's constraints**, such as a tier preference.
 5. **Smaller first** when everything else is equal, then lowest issue number for stability.
 
-Avoid placing two consecutive picks that own the same paths unless one depends on the other; note when two picks could run in parallel because their paths are disjoint.
+Avoid placing two consecutive picks that own the same paths or `shared_surfaces` unless one depends on the other; note when two picks could run in parallel slots (default 2 active agents in `start-issue-workforce`) because their paths and shared surfaces are disjoint.
 
 If fewer than N agent tasks exist, return what there is and say so. Never pad the list with closed, in-flight, human, or stuck items.
 

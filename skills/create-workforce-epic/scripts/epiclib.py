@@ -19,7 +19,7 @@ KEY_RE = re.compile(r'^[A-Za-z][A-Za-z0-9_-]{0,31}$')
 REPO_RE = re.compile(r'^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})/[A-Za-z0-9._-]{1,100}$')
 EXTERNAL_RE = re.compile(r'^#([1-9][0-9]*)$')
 KINDS = ('agent', 'human')
-TIERS = ('easy', 'hard')
+TIERS = ('easy', 'medium', 'hard')
 
 
 class PlanError(Exception):
@@ -195,13 +195,13 @@ def validate_plan(data: Any, max_tasks: int = MAX_TASKS) -> Plan:
             errs.append(f'{where}: "kind" must be one of {", ".join(KINDS)}')
         tier = t.get('tier')
         if kind == 'agent' and tier not in TIERS:
-            errs.append(f'{where}: agent tasks need "tier" of easy or hard')
+            errs.append(f'{where}: agent tasks need "tier" of easy, medium, or hard')
         if kind == 'human' and tier is not None:
             errs.append(f'{where}: human tasks must not set "tier"')
         summary = t.get('summary')
         if not isinstance(summary, str) or not summary.strip():
             errs.append(f'{where}: "summary" is required')
-        for name in ('scope', 'out_of_scope', 'owned_paths', 'acceptance', 'verify'):
+        for name in ('scope', 'out_of_scope', 'owned_paths', 'shared_surfaces', 'references', 'acceptance', 'verify'):
             t[name] = _str_list(t, name, errs, where)
         if not t['acceptance']:
             errs.append(f'{where}: at least one acceptance criterion is required')
@@ -295,6 +295,11 @@ def validate_plan(data: Any, max_tasks: int = MAX_TASKS) -> Plan:
                     p, q = hits[0]
                     warns.append(f'tasks {a["key"]} and {b["key"]} are unordered but both own '
                                  f'"{p}"/"{q}"; they cannot run in parallel')
+                surf_hits = sorted({s.strip().lower() for s in a['shared_surfaces']}
+                                   & {s.strip().lower() for s in b['shared_surfaces']})
+                if surf_hits:
+                    warns.append(f'tasks {a["key"]} and {b["key"]} are unordered but share surface '
+                                 f'"{surf_hits[0]}"; they should not run in parallel slots')
     if errs:
         raise PlanError(errs)
     return Plan(repo=repo, epic=epic, label=label.strip(), tasks=tasks,
@@ -326,7 +331,7 @@ def by_key_list(tasks: list[dict], key: str) -> dict:
 
 def _all_text(t: dict) -> list[str]:
     out = [v for v in (t.get('title'), t.get('summary'), t.get('notes')) if isinstance(v, str)]
-    for name in ('scope', 'out_of_scope', 'owned_paths', 'acceptance', 'verify'):
+    for name in ('scope', 'out_of_scope', 'owned_paths', 'shared_surfaces', 'references', 'acceptance', 'verify'):
         v = t.get(name)
         if isinstance(v, list):
             out += [x for x in v if isinstance(x, str)]
@@ -424,6 +429,10 @@ def render_body(plan: Plan, task: dict, refs: dict[str, str]) -> str:
         parts.append('## Out of scope\n' + _bullets(task['out_of_scope']))
     if task['owned_paths']:
         parts.append('## Owned paths\n' + _bullets([f'`{p}`' for p in task['owned_paths']]))
+    if task.get('shared_surfaces'):
+        parts.append('## Shared surfaces\n' + _bullets([f'`{s}`' for s in task['shared_surfaces']]))
+    if task.get('references'):
+        parts.append('## Reference pointers\n' + _bullets(task['references']))
     parts.append('## Acceptance criteria\n' + _bullets(task['acceptance'], check=True))
     if task['verify']:
         parts.append('## Verification\n```bash\n' + '\n'.join(task['verify']) + '\n```')

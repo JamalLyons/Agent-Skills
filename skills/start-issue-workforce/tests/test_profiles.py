@@ -77,7 +77,9 @@ class ProfileTests(unittest.TestCase):
 
     def test_invalid_profile_and_unavailable_saved_ids_fail_cleanly(self):
         for values in ({'version': True}, {'allow_models': 'all'}, {'unknown': 1},
+                       {'fallback_families': 'openai'},
                        {'workflow_preferences': {'publication': 'authorized'}},
+                       {'workflow_preferences': {'worker_publish': 'yes'}},
                        {'workflow_preferences': {'max_concurrency': False}},
                        {'allow_models': ['missing/model']}):
             with self.subTest(values=values):
@@ -98,6 +100,25 @@ class ProfileTests(unittest.TestCase):
         result = self.cli('--profile', str(self.profile), '--steps', 'hard', '--set', 'other-engine=80')
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(before, {p: p.read_bytes() for p in before})
+
+    def test_profile_fallback_families_and_worker_publish_preference(self):
+        self.profile.write_text(json.dumps({
+            'version': 1,
+            'fallback_families': ['openai', 'gemini'],
+            'workflow_preferences': {'max_concurrency': 2, 'worker_publish': True, 'publication': 'propose-pr'},
+        }))
+        res = self.cli('--profile', str(self.profile), '--family', 'claude',
+                       '--set', 'claude=5', '--steps', 'medium')
+        self.assertEqual(res.returncode, 0, res.stderr)
+        data = json.loads(res.stdout)
+        self.assertEqual(data['assignments'][0]['family'], 'openai')
+        self.assertTrue(data['assignments'][0]['fallback_used'])
+        self.assertTrue(data['workflow_preferences']['worker_publish'])
+
+        ignored = self.cli('--profile', str(self.profile), '--family', 'claude',
+                           '--set', 'claude=5', '--steps', 'medium', '--ignore-profile-routing')
+        self.assertEqual(ignored.returncode, 0, ignored.stderr)
+        self.assertIsNone(json.loads(ignored.stdout)['assignments'][0]['model'])
 
 
 if __name__ == '__main__':

@@ -1,6 +1,6 @@
 # Decomposition rubric
 
-Two layers split the work. This skill turns an **epic into tasks**: each task is one GitHub sub-issue and one pull request. `start-issue-workforce` later turns each **task into steps** for sub-agents. Size tasks for the first layer only; do not pre-plan agent steps here.
+This skill turns an **epic into PR-sized tasks**: each task is one GitHub sub-issue and one pull request, written as a self-contained brief so an autonomous `start-issue-workforce` Issue Worker can complete `easy` and `medium` tasks in one shot (`start-issue-workforce` only breaks `hard` / cross-cutting tasks into deeper multi-step waves). Size tasks for clean one-PR execution; do not pre-plan internal micro-steps here.
 
 ## Task size
 
@@ -18,9 +18,10 @@ Two layers split the work. This skill turns an **epic into tasks**: each task is
 
 ## Ownership and parallelism
 
-- `owned_paths` lists the files or directories a task is expected to change (globs allowed). It is a scheduling hint for the implementer and for `start-issue-workforce` waves, not a lock.
-- Tasks that are not ordered by dependencies should own disjoint paths so they can run in parallel. `validate` warns when unordered tasks overlap: either order them with `blocked_by`, or move the shared change into a foundation task.
-- Shared registries (route tables, dependency manifests, lockfiles, generated code) cause most conflicts. Give them to one task or a foundation task.
+- `owned_paths` lists the files or directories a task is expected to change (globs allowed). It is a scheduling hint for the implementer and for `start-issue-workforce` parallel issue slots, not a lock.
+- Tasks that are not ordered by dependencies should own disjoint paths and disjoint `shared_surfaces` so they can run in parallel slots. `validate` warns when unordered tasks overlap on `owned_paths` or `shared_surfaces`: either order them with `blocked_by`, or move the shared change into a foundation task.
+- Shared registries (route tables, dependency manifests, lockfiles, migration numbering, generated code, shared test ports) cause most conflicts. Tag them in `shared_surfaces` or give them to one foundation task.
+- Use optional `references` to point one-shot workers at existing patterns, files, or upstream contracts they should read before editing.
 
 ## Dependencies
 
@@ -35,7 +36,7 @@ Use `kind: "human"` for work an agent cannot or should not do: product or design
 
 ## Tiers
 
-Use the `start-issue-workforce` rubric. **Easy:** well-specified, local, pattern-following work: docs, fixtures, mechanical migrations, small UI following an existing pattern. **Hard:** foundation interfaces, security, concurrency, native or platform APIs, data migrations, performance, uncertain debugging, or anything many other tasks depend on. If unsure, choose hard.
+Use the `start-issue-workforce` rubric. **Easy:** well-specified, local, pattern-following work (docs, fixtures, mechanical edits, small fixes); runs as a one-shot worker with self `code-review`. **Medium:** standard multi-file feature or fix with tests; runs as a one-shot worker plus a fresh read-only same-family peer `code-review`. **Hard:** foundation interfaces, security, concurrency, native or platform APIs, data migrations, performance, uncertain debugging, or anything many other tasks depend on; gets Deep Mode / focused review. If unsure between medium and hard, choose hard.
 
 ## Acceptance and verification
 
