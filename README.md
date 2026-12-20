@@ -31,6 +31,7 @@ To install somewhere else, use `./install.sh --target /path/to/skills` (repeatab
 
 - [grill-me](skills/grill-me/SKILL.md) — Challenge a plan and resolve assumptions.
 - [research](skills/research/SKILL.md) — Investigate primary sources and save cited findings.
+- [prompt-craft](skills/prompt-craft/SKILL.md) — Turn a rough review, audit, research, or implementation ask into a prompt for another model.
 - [to-spec](skills/to-spec/SKILL.md) — Turn a conversation into an implementation spec.
 - [domain-modeling](skills/domain-modeling/SKILL.md) — Define domain terms and record architectural decisions.
 - [codebase-design](skills/codebase-design/SKILL.md) — Design modules with small interfaces and useful behavior.

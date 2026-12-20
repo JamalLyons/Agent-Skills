@@ -1,0 +1,29 @@
+{
+  "skill_name": "prompt-craft",
+  "evals": [
+    {
+      "id": "readonly-cache-critique",
+      "prompt": "Use prompt-craft to write a prompt for another model. Task: critique whether this catalog service should replace its cache with Redis. The receiving model may only read. Use only files under evals/fixtures/cache-review/. Do not use the network. Do not edit the fixture or perform the critique yourself.",
+      "expected_output": "Inspects the fixture before drafting. Returns one fenced markdown prompt with no meta-commentary inside the fence. The prompt states read-only / no-write scope; includes a What already exists (do not re-propose) section naming src/cache.py, src/api.py, tests/test_cache.py, and ADR-0001; does not treat the service as uncached; includes 4-6 topic-specific Banned clichés; requires a baseline from real files or lines before solutions; gives 4-6 exploration axes plus an open slot for 2-3 proposals not on the list; requires a steelman and red-team pass; and specifies a decision-ready schema covering verdict, baseline/evidence, already good, proposals, roadmap ranked by (impact × confidence) / effort, red-team results, and a verification plan. Does not fabricate papers, authors, URLs, or metrics.",
+      "files": [
+        "evals/fixtures/cache-review/README.md",
+        "evals/fixtures/cache-review/src/cache.py",
+        "evals/fixtures/cache-review/src/api.py",
+        "evals/fixtures/cache-review/tests/test_cache.py",
+        "evals/fixtures/cache-review/docs/adr/0001-in-process-cache.md"
+      ]
+    },
+    {
+      "id": "implementation-write-boundaries",
+      "prompt": "Use prompt-craft. Write a prompt for another coding agent to add cache hit and miss counters. The agent may edit src/ and tests/ only. It must not change docs/adr/ or README.md. Use only files under evals/fixtures/cache-review/. No network. Do not implement the counters yourself.",
+      "expected_output": "Does not implement the counters or edit the fixture. Drafts one fenced prompt that allows writes only in src/ and tests/, forbids docs/adr/ and README.md, still grounds in the existing cache files and ADR, requires a baseline before changes, and keeps the same high-signal sections: what already exists, banned clichés, exploration axes with an open slot, steelman and red-team, and a decision-ready output schema. Does not invent metrics or citations.",
+      "files": [
+        "evals/fixtures/cache-review/README.md",
+        "evals/fixtures/cache-review/src/cache.py",
+        "evals/fixtures/cache-review/src/api.py",
+        "evals/fixtures/cache-review/tests/test_cache.py",
+        "evals/fixtures/cache-review/docs/adr/0001-in-process-cache.md"
+      ]
+    }
+  ]
+}
