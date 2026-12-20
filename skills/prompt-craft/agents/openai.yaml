@@ -1,0 +1,3 @@
+interface:
+  display_name: "Prompt Craft"
+  short_description: "Turn a rough task into a high-signal prompt"
