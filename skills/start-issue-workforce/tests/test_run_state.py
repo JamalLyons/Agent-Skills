@@ -86,11 +86,57 @@ class TransitionTests(unittest.TestCase):
         with self.assertRaisesRegex(rs.StateError, 'prerequisites'):
             self.event(type='transition', step='S2', to='running', attempt_id='A2')
 
-    def test_active_writer_excludes_another_step_in_same_checkout(self):
+    def test_active_writer_excludes_another_step_in_same_checkout_including_unnormalized_paths(self):
         self.start()
-        self.event(type='add-step', step='S2', base=BASE, checkout='/fixture')
+        self.event(type='add-step', step='S2', base=BASE, checkout='/fixture/')
         with self.assertRaisesRegex(rs.StateError, 'another active writer'):
             self.event(type='transition', step='S2', to='running', attempt_id='A2')
+
+    def test_reviewer_role_does_not_block_writer_checkout_but_counts_toward_max_concurrency(self):
+        self.event(type='configure', max_concurrency=2, orchestrator_family='claude',
+                   routing_policy='same-family-default', worker_publish=False)
+        self.start(family='claude', model='claude-sonnet-4-6', tier='medium')
+        self.event(type='add-step', step='R1', base=BASE, checkout='/fixture', role='reviewer')
+        self.event(type='transition', step='R1', to='running', attempt_id='AR1',
+                   family='claude', model='claude-opus-5-5', tier='hard')
+        self.event(type='add-step', step='S2', base=BASE, checkout='/fixture-2')
+        with self.assertRaisesRegex(rs.StateError, 'exceed max_concurrency'):
+            self.event(type='transition', step='S2', to='running', attempt_id='A2')
+
+    def test_accepted_to_blocked_clears_stale_accepted_metadata_and_enforces_attempt_budget(self):
+        self.event(type='add-step', step='S2', base=BASE, checkout='/fixture-2', max_attempts=1)
+        self.event(type='transition', step='S2', to='running', attempt_id='A1')
+        self.accept(step='S2')
+        self.event(type='transition', step='S2', to='blocked', reason='Predecessor reverted')
+        self.assertNotIn('accepted', self.state['steps']['S2'])
+        self.event(type='transition', step='S2', to='pending')
+        with self.assertRaisesRegex(rs.StateError, 'attempt budget exceeded'):
+            self.event(type='transition', step='S2', to='running', attempt_id='A2')
+
+    def test_next_slots_respects_dependencies_owned_paths_and_shared_surfaces(self):
+        self.event(type='configure', max_concurrency=2)
+        self.event(type='upsert-issue', issue='example/repo#1',
+                   values={'status': 'implementing', 'mode': 'queue', 'tier': 'medium',
+                           'owned_paths': ['src/auth/'], 'shared_surfaces': ['lockfile']})
+        self.event(type='upsert-issue', issue='example/repo#2',
+                   values={'status': 'queued', 'mode': 'queue', 'tier': 'easy',
+                           'owned_paths': ['src/auth/login.py']})
+        self.event(type='upsert-issue', issue='example/repo#3',
+                   values={'status': 'queued', 'mode': 'queue', 'tier': 'easy',
+                           'owned_paths': ['src/ui/'], 'shared_surfaces': ['Lockfile']})
+        self.event(type='upsert-issue', issue='example/repo#4',
+                   values={'status': 'queued', 'mode': 'queue', 'tier': 'easy',
+                           'owned_paths': ['src/docs/']})
+        self.event(type='upsert-issue', issue='example/repo#5',
+                   values={'status': 'queued', 'mode': 'queue', 'tier': 'medium',
+                           'dependencies': ['example/repo#4'], 'owned_paths': ['src/cli/']})
+        slots = rs.next_slots(self.state)
+        self.assertEqual(slots['max_concurrency'], 2)
+        self.assertEqual(slots['issue_candidates'], ['example/repo#4'])
+
+    def test_issues_deduplicated_on_init(self):
+        state = rs.new_state('r2', 'example/repo', ['example/repo#1', 'example/repo#1', 'example/repo#2'])
+        self.assertEqual(state['issues'], ['example/repo#1', 'example/repo#2'])
 
     def test_runtime_task_cannot_be_assigned_to_two_active_steps(self):
         self.start(task_id='host/task-1')

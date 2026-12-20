@@ -24,6 +24,22 @@
       "files": [
         "evals/fixtures/context.json"
       ]
+    },
+    {
+      "id": "same-family-default-routing",
+      "prompt": "Plan routing for the batch in queue-batch.json using start-issue-workforce without any cross-family override from the user. Explain which models are selected for each issue and peer reviewer, and what happens if Claude hits its weekly reserve floor. The supplied input is evals/fixtures/queue-batch.json.",
+      "expected_output": "Keep all workers and peer reviewers inside the Claude family (Haiku for easy #101, Sonnet for medium #102/#103, Opus for medium peer review) instead of switching to Codex; spill over to the profile's ordered fallback family (openai) only if Claude drops below its reserve floor.",
+      "files": [
+        "evals/fixtures/queue-batch.json"
+      ]
+    },
+    {
+      "id": "queue-manager-slot-filling",
+      "prompt": "Use start-issue-workforce in Queue-Manager mode to plan execution slots, review gates, and PR publication for queue-batch.json. The supplied input is evals/fixtures/queue-batch.json.",
+      "expected_output": "Respect max_concurrency=2 counting total active agents, schedule #101 and #102 in parallel isolated worktrees while holding #103 because its owned_paths overlap #102, use self code-review for easy #101 and a fresh read-only same-family peer reviewer for medium #102/#103, and default to P2 mechanical lead push/PR (workers commit and draft pr-body.md only unless worker_publish is explicitly authorized).",
+      "files": [
+        "evals/fixtures/queue-batch.json"
+      ]
     }
   ]
 }

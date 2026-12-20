@@ -44,10 +44,12 @@
 | `tasks[].key` | yes | Unique, stable across re-plans, letter first, up to 32 of `A-Z a-z 0-9 _ -` |
 | `title` | yes | 1–256 characters, written as the PR's intent |
 | `kind` | no | `agent` (default) or `human` |
-| `tier` | agent only | `easy` or `hard`. Human tasks must omit it |
+| `tier` | agent only | `easy`, `medium`, or `hard`. Human tasks must omit it |
 | `summary` | yes | What and why, in a few sentences |
 | `scope`, `out_of_scope` | no | Lists of short strings |
-| `owned_paths` | agent: recommended | Files, directories, or globs. Used for overlap warnings |
+| `owned_paths` | agent: recommended | Files, directories, or globs. Used for overlap warnings and parallel slot scheduling |
+| `shared_surfaces` | no | Shared logical surfaces (e.g., `lockfile`, `migrations`, `route-registry`, `test-port`) that prevent parallel slot collisions |
+| `references` | no | Read-only pointers to existing code patterns, contracts, or docs for one-shot workers |
 | `acceptance` | yes | At least one checkable criterion; rendered as a checklist |
 | `verify` | agent: yes | Exact commands that exist in the repo |
 | `blocked_by` | no | Task keys from this plan, or `"#n"` for an existing issue in the same repo |
@@ -88,7 +90,7 @@ Each created issue starts with a hidden marker:
 <!-- workforce-epic: {"v":1,"epic":"owner/name#42","key":"T1","kind":"agent","tier":"hard"} -->
 ```
 
-Then come a header line (`Part of #42 · task T1 · tier hard`, or `needs a human`) and these sections: Summary, Scope, Out of scope, Owned paths, Acceptance criteria (checkboxes), Verification, Epic criteria covered, Dependencies (`Blocked by #n, …`), and Notes. Empty optional sections are omitted. The Dependencies line duplicates the native blocked-by links, so the order is still readable if the dependencies API is unavailable.
+Then come a header line (`Part of #42 · task T1 · tier hard`, or `needs a human`) and these sections: Summary, Scope, Out of scope, Owned paths, Shared surfaces, Reference pointers, Acceptance criteria (checkboxes), Verification, Epic criteria covered, Dependencies (`Blocked by #n, …`), and Notes. Empty optional sections are omitted. The Dependencies line duplicates the native blocked-by links, so the order is still readable if the dependencies API is unavailable.
 
 The marker is how `apply` recognises its own issues on re-runs and how `epic_status.py` reads kind and tier. Editing the rest of the body is safe. Removing the marker makes the issue unmanaged: it still appears in status, with tier unknown, but `apply` would create a new issue for that key.
 

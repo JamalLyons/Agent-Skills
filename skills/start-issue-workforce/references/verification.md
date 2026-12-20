@@ -1,6 +1,8 @@
 # Verify the actual artifact
 
-Before dispatch, record status including index/untracked files and base SHA. After return:
+Use full lead verification in **Deep Mode**, for **Direct (tiny)** changes, and whenever a **Queue-Manager** worker or reviewer escalates (blocked, conflict, malformed evidence, or exhausted rework budget). In green Queue-Manager runs, the Issue Worker executes checks and produces the structured evidence packet + `pr-body.md` (verified by self `code-review` for `easy` issues, and by a fresh read-only same-family peer reviewer for `medium` issues) so the lead does not re-read implementation diffs or re-run tests twice.
+
+Before dispatch, record status including index/untracked files and base SHA. After return (Deep Mode / escalations):
 
 1. Establish task termination and artifact identity. Shared edits: inspect worktree diff, index diff, and intended new files explicitly (ordinary `git diff` omits untracked files). Worktree commit: inspect `git diff <recorded-base> <returned-head>`, commit ancestry and metadata, index, untracked files, and any leftover uncommitted changes. Match to the accepted step and actual checkout. Never accept a clean worktree as proof of a correct commit.
 2. Check scope, conventions, prerequisite interfaces, secret exposure, test weakening, stubs, generated artifacts, and acceptance edge cases. A TODO can be legitimate; assess behavior rather than fail on a keyword. Do not delete unfamiliar files as "junk" without ownership evidence.
@@ -10,4 +12,4 @@ Before dispatch, record status including index/untracked files and base SHA. Aft
 
 Accept and commit only intended staged content after inspecting `git diff --cached`. For a child commit, verify before serial cherry-pick and again after integration. Discard duplicate or superseded attempts by step identity and integrated SHA, not just commit message. Preserve a rejected partial diff before any cleanup, and remove only attempt-owned changes. A contaminated shared checkout blocks another writer until reconciled.
 
-Verdict: accepted, bounded rework, or blocked with evidence. A report, reviewer vote, test count without output, or self-declared confidence cannot substitute for verification. Integration review fixes invalidate earlier final verification for the affected code; rerun appropriate checks on the new head.
+Verdict: accepted, bounded rework, or blocked with evidence. A report, reviewer vote, test count without output, or self-declared confidence cannot substitute for verification in Deep Mode or escalations. Integration review fixes invalidate earlier final verification for the affected code; rerun appropriate checks on the new head.
