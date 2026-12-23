@@ -225,6 +225,12 @@ class BundledRosterTests(unittest.TestCase):
         self.assertEqual(self.route('easy', 'medium', 'hard', orchestrator_family='grok'), ['grok-4.7', None, None])
         self.assertEqual(self.route('easy', 'medium', 'hard', allowed={'cursor/grok-5', 'cursor/composer-2.5'}, avoid=()).count(None), 2)
 
+    def test_grok_runs_at_high_effort(self):
+        for allowed in ({'cursor/grok-4.7'}, {'cursor/grok-5'}):  # listed, and matched by tier rule
+            cfg = r.synthesize_allowed_entries(self.cfg, allowed)
+            step = r.allocate(cfg, self.snap, ['easy'], allowed=allowed)[0][0]
+            self.assertEqual(step['options'], {'reasoning_effort': 'high'})
+
     def test_sparing_claude_moves_only_easy_steps(self):
         self.assertEqual(self.route('easy', 'medium', 'hard', avoid={'claudeAgent'}),
                          ['grok-4.7', 'claude-sonnet-5-6', 'claude-opus-5-6'])
