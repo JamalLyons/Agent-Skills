@@ -11,7 +11,7 @@ The advisory router accepts `--profile /absolute/profile.json`; its optional `co
   "allow_models": ["local-engine/small", "other-engine/deep"],
   "exclude": [],
   "avoid": ["other-engine"],
-  "fallback_families": ["openai", "gemini"],
+  "fallback_families": ["grok"],
   "workflow_preferences": {
     "max_concurrency": 2,
     "review_budget": 1,
@@ -27,7 +27,7 @@ All fields except `version` are optional. `allow_models` is a provider/model all
 
 ```sh
 python3 <skill-dir>/scripts/route.py --family claude --profile /absolute/profile.json --steps easy,medium,hard --json
-python3 <skill-dir>/scripts/route.py --orchestrator-model antigravity/gemini-4-neon --steps easy,medium --allow-model antigravity/gemini-4-neon --json
+python3 <skill-dir>/scripts/route.py --family claude --fallback-family grok --steps easy,medium --json
 python3 <skill-dir>/scripts/route.py --config /absolute/my-roster.json --steps hard --allow-model other-engine/deep --set other-engine=70 --json
 ```
 
