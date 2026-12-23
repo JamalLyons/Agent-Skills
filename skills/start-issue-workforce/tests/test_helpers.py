@@ -16,9 +16,12 @@ r = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(r)
 
 
+MULTI_PROVIDER = ROOT / 'tests/fixtures/multi-provider-roster.json'
+
+
 class RoutingTests(unittest.TestCase):
     def setUp(self):
-        self.cfg = r.load_config()
+        self.cfg = r.load_config(MULTI_PROVIDER)
         self.snap = {p: {'weekly_left': 80, 'session_left': 80} for p in
                      ('claudeAgent', 'codex', 'cursor', 'antigravity')}
 
@@ -194,6 +197,37 @@ class RoutingTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d, patch.object(Path, 'home', return_value=Path(d)):
             (Path(d) / '.claude.json').write_text('{broken')
             self.assertIsNone(r.claude_usage(5000))
+
+
+class BundledRosterTests(unittest.TestCase):
+    """The shipped config.json: Claude in every tier, Grok only for easy steps."""
+
+    def setUp(self):
+        self.cfg = r.load_config()
+        self.snap = {p: {'weekly_left': 80, 'session_left': 80} for p in ('claudeAgent', 'cursor')}
+
+    def route(self, *steps, **kw):
+        cfg = r.synthesize_allowed_entries(self.cfg, kw['allowed']) if 'allowed' in kw else self.cfg
+        return [x.get('model') for x in r.allocate(cfg, self.snap, list(steps), **kw)[0]]
+
+    def test_claude_orchestrator_stays_on_claude(self):
+        self.assertEqual(self.route('easy', 'medium', 'hard', orchestrator_family='claude'),
+                         ['claude-haiku-5-5', 'claude-sonnet-5-6', 'claude-opus-5-6'])
+
+    def test_grok_fallback_takes_easy_steps_only(self):
+        self.snap['claudeAgent']['weekly_left'] = 5
+        self.assertEqual(self.route('easy', 'medium', 'hard', orchestrator_family='claude', fallback_families=['grok']),
+                         ['grok-4.7', None, None])
+
+    def test_grok_never_gets_medium_or_hard_even_when_allowed_or_leading(self):
+        self.assertEqual(self.route('easy', 'medium', 'hard', orchestrator_family='claude', allowed={'cursor/grok-4.7'}),
+                         ['grok-4.7', None, None])
+        self.assertEqual(self.route('easy', 'medium', 'hard', orchestrator_family='grok'), ['grok-4.7', None, None])
+        self.assertEqual(self.route('easy', 'medium', 'hard', allowed={'cursor/grok-5', 'cursor/composer-2.5'}, avoid=()).count(None), 2)
+
+    def test_sparing_claude_moves_only_easy_steps(self):
+        self.assertEqual(self.route('easy', 'medium', 'hard', avoid={'claudeAgent'}),
+                         ['grok-4.7', 'claude-sonnet-5-6', 'claude-opus-5-6'])
 
 
 class DetectionTests(unittest.TestCase):

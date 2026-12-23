@@ -4,6 +4,8 @@ Cases H01–H22 are implemented in `tests/test_helpers.py` and passed during the
 
 ## Executed helper tests
 
+These run against `tests/fixtures/multi-provider-roster.json`, not the bundled `config.json`; `BundledRosterTests` covers the bundled Claude-and-Grok roster.
+
 - **H01 Ordinary easy/hard plan:** adequate quota → every selected model belongs to its declared tier.
 - **H02 Hard tier exhausted:** only Gemini has quota → hard assignment is blocked, never silently downgraded.
 - **H03 Repeated weekly allocation:** one provider at 31%, hard cost 8%, weekly floor 15 → two assignments then blocked.

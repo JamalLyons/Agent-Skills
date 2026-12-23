@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The routing uses the user-stated usage (Gemini about 30%, GPT about 70%, Cursor about 50% left) rather than ignoring it
+The routing uses the user-stated usage (Claude about 45%, Grok about 70% left) rather than ignoring it

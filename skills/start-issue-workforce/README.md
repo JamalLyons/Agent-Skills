@@ -19,11 +19,9 @@ By default, the orchestrating model spins up workers and peer reviewers from **i
 | Family | `easy` | `medium` | `hard` (impl / peer review) |
 |--------|--------|----------|-----------------------------|
 | **Claude** (`claudeAgent`) | Haiku (`effort: low`) | Sonnet (`effort: medium`) | **Opus** (`effort: medium`) |
-| **Gemini** (`antigravity`) | Flash / Hydrogen | Neon Medium / Pro | Neon High / flagship |
-| **OpenAI** (`codex`) | Mini / Luna | Standard (`reasoningEffort: medium`) | Sol / flagship (`medium`/`high`) |
-| **Grok** (`cursor`) | Composer / Grok (`low`) | Grok (`medium`) | Grok (`high`) |
+| **Grok** (`cursor`) | Grok (`reasoning_effort: low`), small low-risk steps only | not used | not used |
 
-The bundled [`config.json`](config.json) is illustrative; it neither establishes availability nor restricts the skill to those providers. Passing capability-validated `--allow-model provider/model` entries from a configured family matches them automatically against that family's `tier_rules`. Use `--config /absolute/local-roster.json` for custom rosters.
+The bundled [`config.json`](config.json) is illustrative; it neither establishes availability nor restricts the skill to those providers. Passing capability-validated `--allow-model provider/model` entries from a configured family matches them automatically against that family's `tier_rules`. Use `--config /absolute/local-roster.json` for custom rosters, including other providers such as Gemini or OpenAI.
 
 Optional [local profiles](references/profiles.md) save routing, `fallback_families` (ordered spillover when your primary family hits its reserve floor), `max_concurrency` (default `2`), `review_budget`, `publication`, and `worker_publish` preferences outside shared defaults. Without `fallback_families` or `--allow-cross-family`, same-family runs stop and ask rather than silently sending code to another provider. Explicit user instructions always override defaults; profiles never grant permission.
 
@@ -32,15 +30,15 @@ Optional [local profiles](references/profiles.md) save routing, `fallback_famili
 `scripts/route.py --read-local-usage` optionally reads local usage caches where recognized:
 
 - **Claude:** `~/.claude.json`
-- **GPT/Codex:** the latest Codex session log
-- **Cursor and Gemini:** you tell it ("gemini 30% left"), or put the numbers in `config.json` under `usage_overrides`
+- **Codex:** the latest Codex session log, when your roster includes it
+- **Grok (Cursor) and any other provider:** you tell it ("grok 30% left"), or put the numbers in your roster under `usage_overrides`
 
 The helper suggests eligible models within each tier using estimated weekly and session reserves. Stale or expired observations become unknown; unknown quota uses the configured assumption and stays labelled unknown. Weekly overrides preserve known session limits and clear stale cached weekly reset timestamps. Hard work never silently falls back to an easy model.
 
 ```bash
 python3 scripts/route.py --family claude --steps easy,medium,hard --json
-python3 scripts/route.py --orchestrator-model antigravity/gemini-4-neon --profile /absolute/profile.json --steps easy,medium --json
-python3 scripts/route.py --steps hard,easy,easy,hard --set gemini=30 --set gpt=70 --avoid claude
+python3 scripts/route.py --family claude --fallback-family grok --profile /absolute/profile.json --steps easy,medium --json
+python3 scripts/route.py --steps hard,easy,easy,hard --set claude=45 --set grok=70 --avoid claude
 ```
 
 Use `--exclude <provider>` for an absolute prohibition, `--avoid <provider>` for a soft preference, `--fallback-family <family>` for ordered spillover, and `--allow-cross-family` for opt-in general spillover. Repeated `--allow-model provider/model` arguments restrict suggestions to capability-validated targets.

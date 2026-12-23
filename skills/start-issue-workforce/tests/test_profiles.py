@@ -22,7 +22,7 @@ class ProfileTests(unittest.TestCase):
         self.folder = Path(self.tmp.name)
         self.config = self.folder / 'roster.json'
         self.profile = self.folder / 'profile.json'
-        cfg = copy.deepcopy(r.load_config())
+        cfg = copy.deepcopy(r.load_config(ROOT / 'tests/fixtures/multi-provider-roster.json'))
         cfg['tiers'] = {
             'easy': [{'provider': 'local-engine', 'model': 'small', 'options': {}}],
             'hard': [{'provider': 'other-engine', 'model': 'deep', 'options': {'effort': 'high'}}],
@@ -104,6 +104,7 @@ class ProfileTests(unittest.TestCase):
     def test_profile_fallback_families_and_worker_publish_preference(self):
         self.profile.write_text(json.dumps({
             'version': 1,
+            'config': str(ROOT / 'tests/fixtures/multi-provider-roster.json'),
             'fallback_families': ['openai', 'gemini'],
             'workflow_preferences': {'max_concurrency': 2, 'worker_publish': True, 'publication': 'propose-pr'},
         }))

@@ -1,5 +1,5 @@
 {
-  "_comment": "Illustrative family-keyed model roster and advisory routing estimates; not a required provider set, availability, or measured cost. Default policy keeps delegation inside the orchestrator's own model family and tiers deterministically across easy/medium/hard. Use --config for any host-supported roster and --allow-model for capability-validated host models. Read by scripts/route.py.",
+  "_comment": "Claude for every tier; Grok only for small, easy, low-risk steps. Illustrative family-keyed model roster and advisory routing estimates; not a required provider set, availability, or measured cost. Default policy keeps delegation inside the orchestrator's own model family and tiers deterministically across easy/medium/hard. Use --config for any host-supported roster and --allow-model for capability-validated host models. Read by scripts/route.py.",
   "families": {
     "claude": {
       "providers": ["claudeAgent", "anthropic"],
@@ -10,84 +10,27 @@
         "hard": [{ "match": "opus", "options": { "effort": "medium" } }]
       }
     },
-    "gemini": {
-      "providers": ["antigravity", "google"],
-      "model_patterns": ["gemini", "hydrogen", "neon", "carbon", "flash", "pro"],
-      "tier_rules": {
-        "easy": [
-          { "match": "flash", "options": { "thought_level": "low" } },
-          { "match": "hydrogen", "options": { "thought_level": "high" } },
-          { "match": "neon", "options": { "thought_level": "low" } }
-        ],
-        "medium": [
-          { "match": "neon", "options": { "thought_level": "medium" } },
-          { "match": "pro", "options": { "thought_level": "medium" } },
-          { "match": "carbon", "options": { "thought_level": "medium" } }
-        ],
-        "hard": [
-          { "match": "neon", "options": { "thought_level": "high" } },
-          { "match": "pro", "options": { "thought_level": "high" } },
-          { "match": "carbon", "options": { "thought_level": "high" } }
-        ]
-      }
-    },
-    "openai": {
-      "providers": ["codex", "openai"],
-      "model_patterns": ["gpt", "codex", "o1", "o3", "o4", "luna", "sol", "mini", "nano"],
-      "tier_rules": {
-        "easy": [
-          { "match": "mini", "options": { "reasoningEffort": "low" } },
-          { "match": "nano", "options": { "reasoningEffort": "low" } },
-          { "match": "luna", "options": { "reasoningEffort": "high" } }
-        ],
-        "medium": [
-          { "match": "gpt", "options": { "reasoningEffort": "medium" } },
-          { "match": "codex", "options": { "reasoningEffort": "medium" } }
-        ],
-        "hard": [
-          { "match": "sol", "options": { "reasoningEffort": "medium" } },
-          { "match": "gpt", "options": { "reasoningEffort": "high" } },
-          { "match": "codex", "options": { "reasoningEffort": "high" } }
-        ]
-      }
-    },
     "grok": {
       "providers": ["cursor", "xai"],
       "model_patterns": ["grok", "composer"],
       "tier_rules": {
         "easy": [
-          { "match": "composer", "options": {} },
-          { "match": "grok", "options": { "reasoning_effort": "low" } }
-        ],
-        "medium": [
-          { "match": "grok", "options": { "reasoning_effort": "medium" } }
-        ],
-        "hard": [
-          { "match": "grok", "options": { "reasoning_effort": "high" } }
+          { "match": "grok", "options": { "reasoning_effort": "low" } },
+          { "match": "composer", "options": {} }
         ]
       }
     }
   },
   "tiers": {
     "easy": [
-      { "model": "claude-haiku-4-5",  "provider": "claudeAgent", "family": "claude", "options": { "effort": "low" } },
-      { "model": "gemini-4-hydrogen", "provider": "antigravity", "family": "gemini", "options": { "thought_level": "high" } },
-      { "model": "gemini-4-neon",     "provider": "antigravity", "family": "gemini", "options": { "thought_level": "low" } },
-      { "model": "composer-2.5",      "provider": "cursor",      "family": "grok",   "options": {} },
-      { "model": "grok-4.7",          "provider": "cursor",      "family": "grok",   "options": { "reasoning_effort": "low" } },
-      { "model": "gpt-6-luna",        "provider": "codex",       "family": "openai", "options": { "reasoningEffort": "high" } }
+      { "model": "claude-haiku-5-5",  "provider": "claudeAgent", "family": "claude", "options": { "effort": "low" }, "preferred": true },
+      { "model": "grok-4.7",          "provider": "cursor",      "family": "grok",   "options": { "reasoning_effort": "low" } }
     ],
     "medium": [
-      { "model": "claude-sonnet-4-6", "provider": "claudeAgent", "family": "claude", "options": { "effort": "medium" } },
-      { "model": "gemini-4-neon",     "provider": "antigravity", "family": "gemini", "options": { "thought_level": "medium" } },
-      { "model": "grok-4.7",          "provider": "cursor",      "family": "grok",   "options": { "reasoning_effort": "medium" } },
-      { "model": "gpt-6.1-sol",       "provider": "codex",       "family": "openai", "options": { "reasoningEffort": "low" } }
+      { "model": "claude-sonnet-5-6", "provider": "claudeAgent", "family": "claude", "options": { "effort": "medium" } }
     ],
     "hard": [
-      { "model": "claude-opus-5-5",   "provider": "claudeAgent", "family": "claude", "options": { "effort": "medium" }, "preferred": true },
-      { "model": "gemini-4-neon",     "provider": "antigravity", "family": "gemini", "options": { "thought_level": "high" } },
-      { "model": "grok-4.7",          "provider": "cursor",      "family": "grok",   "options": { "reasoning_effort": "medium" } },
-      { "model": "gpt-6.1-sol",       "provider": "codex",       "family": "openai", "options": { "reasoningEffort": "medium" } }
+      { "model": "claude-opus-5-6",   "provider": "claudeAgent", "family": "claude", "options": { "effort": "medium" }, "preferred": true }
     ]
   },
   "usage_overrides": {},

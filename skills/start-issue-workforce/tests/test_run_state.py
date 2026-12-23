@@ -95,10 +95,10 @@ class TransitionTests(unittest.TestCase):
     def test_reviewer_role_does_not_block_writer_checkout_but_counts_toward_max_concurrency(self):
         self.event(type='configure', max_concurrency=2, orchestrator_family='claude',
                    routing_policy='same-family-default', worker_publish=False)
-        self.start(family='claude', model='claude-sonnet-4-6', tier='medium')
+        self.start(family='claude', model='claude-sonnet-5-6', tier='medium')
         self.event(type='add-step', step='R1', base=BASE, checkout='/fixture', role='reviewer')
         self.event(type='transition', step='R1', to='running', attempt_id='AR1',
-                   family='claude', model='claude-opus-5-5', tier='hard')
+                   family='claude', model='claude-opus-5-6', tier='hard')
         self.event(type='add-step', step='S2', base=BASE, checkout='/fixture-2')
         with self.assertRaisesRegex(rs.StateError, 'exceed max_concurrency'):
             self.event(type='transition', step='S2', to='running', attempt_id='A2')
