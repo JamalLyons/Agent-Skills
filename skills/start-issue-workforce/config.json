@@ -15,7 +15,7 @@
       "model_patterns": ["grok", "composer"],
       "tier_rules": {
         "easy": [
-          { "match": "grok", "options": { "reasoning_effort": "low" } },
+          { "match": "grok", "options": { "reasoning_effort": "high" } },
           { "match": "composer", "options": {} }
         ]
       }
@@ -24,7 +24,7 @@
   "tiers": {
     "easy": [
       { "model": "claude-haiku-5-5",  "provider": "claudeAgent", "family": "claude", "options": { "effort": "low" }, "preferred": true },
-      { "model": "grok-4.7",          "provider": "cursor",      "family": "grok",   "options": { "reasoning_effort": "low" } }
+      { "model": "grok-4.7",          "provider": "cursor",      "family": "grok",   "options": { "reasoning_effort": "high" } }
     ],
     "medium": [
       { "model": "claude-sonnet-5-6", "provider": "claudeAgent", "family": "claude", "options": { "effort": "medium" } }

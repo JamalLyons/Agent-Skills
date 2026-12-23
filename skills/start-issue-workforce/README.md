@@ -19,7 +19,7 @@ By default, the orchestrating model spins up workers and peer reviewers from **i
 | Family | `easy` | `medium` | `hard` (impl / peer review) |
 |--------|--------|----------|-----------------------------|
 | **Claude** (`claudeAgent`) | Haiku (`effort: low`) | Sonnet (`effort: medium`) | **Opus** (`effort: medium`) |
-| **Grok** (`cursor`) | Grok (`reasoning_effort: low`), small low-risk steps only | not used | not used |
+| **Grok** (`cursor`) | Grok (`reasoning_effort: high`), small low-risk steps only | not used | not used |
 
 The bundled [`config.json`](config.json) is illustrative; it neither establishes availability nor restricts the skill to those providers. Passing capability-validated `--allow-model provider/model` entries from a configured family matches them automatically against that family's `tier_rules`. Use `--config /absolute/local-roster.json` for custom rosters, including other providers such as Gemini or OpenAI.
 
