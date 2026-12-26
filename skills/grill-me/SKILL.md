@@ -13,15 +13,15 @@ Honor a requested pace: **short** focuses on the few decisions that could change
 Format a round like so:
 
 ```
-❓ **Q1** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
+**Q1** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
 
-➡️ <your recommended answer>
+**Recommended:** <your recommended answer>
 
 ---
 
-❓ **Q2** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
+**Q2** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
 
-➡️ <your recommended answer>
+**Recommended:** <your recommended answer>
 ```
 
 Word each question so "yes" accepts its recommended answer. Allow the user to accept all recommendations in the current round together, or answer by question number. Treat only an explicit answer as a decision; unanswered questions stay open or deferred. Accepting design recommendations does not authorize actions beyond the user's existing scope.
