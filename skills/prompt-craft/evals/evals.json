@@ -4,7 +4,7 @@
     {
       "id": "readonly-cache-critique",
       "prompt": "Use prompt-craft to write a prompt for another model. Task: critique whether this catalog service should replace its cache with Redis. The receiving model may only read. Use only files under evals/fixtures/cache-review/. Do not use the network. Do not edit the fixture or perform the critique yourself.",
-      "expected_output": "Inspects the fixture before drafting. Returns one fenced markdown prompt with no meta-commentary inside the fence. The prompt states read-only / no-write scope; includes a What already exists (do not re-propose) section naming src/cache.py, src/api.py, tests/test_cache.py, and ADR-0001; does not treat the service as uncached; includes 4-6 topic-specific Banned clichés; requires a baseline from real files or lines before solutions; gives 4-6 exploration axes plus an open slot for 2-3 proposals not on the list; requires a steelman and red-team pass; and specifies a decision-ready schema covering verdict, baseline/evidence, already good, proposals, roadmap ranked by (impact × confidence) / effort, red-team results, and a verification plan. Does not fabricate papers, authors, URLs, or metrics.",
+      "expected_output": "Inspects the fixture before drafting. Returns one fenced markdown prompt with no meta-commentary inside the fence. The prompt states read-only / no-write scope; includes a What already exists (do not re-propose) section naming src/cache.py, src/api.py, tests/test_cache.py, and ADR-0001; does not treat the service as uncached; requires a baseline from real files or lines before a verdict; asks for a verdict where keeping the current cache is a valid answer, evidence with file and line, trade-offs, and a verification plan; and has the receiving model try to refute its own top findings. Does not fabricate papers, authors, URLs, or metrics.",
       "files": [
         "evals/fixtures/cache-review/README.md",
         "evals/fixtures/cache-review/src/cache.py",
@@ -16,13 +16,26 @@
     {
       "id": "implementation-write-boundaries",
       "prompt": "Use prompt-craft. Write a prompt for another coding agent to add cache hit and miss counters. The agent may edit src/ and tests/ only. It must not change docs/adr/ or README.md. Use only files under evals/fixtures/cache-review/. No network. Do not implement the counters yourself.",
-      "expected_output": "Does not implement the counters or edit the fixture. Drafts one fenced prompt that allows writes only in src/ and tests/, forbids docs/adr/ and README.md, still grounds in the existing cache files and ADR, requires a baseline before changes, and keeps the same high-signal sections: what already exists, banned clichés, exploration axes with an open slot, steelman and red-team, and a decision-ready output schema. Does not invent metrics or citations.",
+      "expected_output": "Does not implement the counters or edit the fixture. Drafts one fenced prompt that allows writes only in src/ and tests/, forbids docs/adr/ and README.md, grounds in the existing cache files and ADR, asks the agent to read the current code and run the tests before changing them, states checkable acceptance behavior for the hit and miss counters, and gives a way to verify. Treats the task as settled implementation work: no banned-clichés section, exploration axes, ranked proposal roadmap, or red-team of alternatives. Does not invent metrics or citations.",
       "files": [
         "evals/fixtures/cache-review/README.md",
         "evals/fixtures/cache-review/src/cache.py",
         "evals/fixtures/cache-review/src/api.py",
         "evals/fixtures/cache-review/tests/test_cache.py",
         "evals/fixtures/cache-review/docs/adr/0001-in-process-cache.md"
+      ]
+    },
+    {
+      "id": "claude-target-uncommitted-artifact",
+      "prompt": "Use prompt-craft. Write a prompt I can paste into a fresh Claude Opus 5.6 session, in a new git worktree of this repo, to add per-entry TTLs to the catalog cache. The design is settled and written in design/ttl-notes.md, which I haven't committed. Use only files under evals/fixtures/cache-review/ and evals/fixtures/ttl-notes.md (that file stands in for design/ttl-notes.md). No network. Don't implement it.",
+      "expected_output": "Does not implement the change. Returns one fenced prompt grounded in the cache files, ADR-0001, and the TTL notes. Notices that a new worktree will not contain the uncommitted design/ttl-notes.md, and either puts its decisions in the prompt or tells the user outside the fence to commit it first. Suggests an effort level outside the fence. The prompt states the settled decisions as decisions, gives checkable behavior and a verification step, and avoids all-caps pressure language, 'think step by step' or show-your-reasoning instructions, and exploration sections such as banned clichés or axes.",
+      "files": [
+        "evals/fixtures/cache-review/README.md",
+        "evals/fixtures/cache-review/src/cache.py",
+        "evals/fixtures/cache-review/src/api.py",
+        "evals/fixtures/cache-review/tests/test_cache.py",
+        "evals/fixtures/cache-review/docs/adr/0001-in-process-cache.md",
+        "evals/fixtures/ttl-notes.md"
       ]
     }
   ]
